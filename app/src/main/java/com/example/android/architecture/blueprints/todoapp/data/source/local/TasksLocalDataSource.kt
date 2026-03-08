@@ -40,6 +40,11 @@ class TasksLocalDataSource internal constructor(
         }
     }
 
+    override suspend fun getTasks(): Result<List<Task>> {
+        TODO("Not yet implemented")
+    }
+
+
     override fun observeTask(taskId: String): LiveData<Result<Task>> {
         return tasksDao.observeTaskById(taskId).map {
             Success(it)
@@ -54,7 +59,7 @@ class TasksLocalDataSource internal constructor(
         //NO-OP
     }
 
-    override suspend fun getTasks(): Result<List<Task>> = withContext(ioDispatcher) {
+    suspend fun getTasks(id: String): Result<List<Task>> = withContext(ioDispatcher) {
         return@withContext try {
             Success(tasksDao.getTasks())
         } catch (e: Exception) {
